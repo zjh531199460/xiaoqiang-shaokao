@@ -61,16 +61,25 @@ body{
 .hero-bg{
   position:absolute; inset:0; z-index:0;
   background-image:var(--hero-img);
-  background-size:cover; background-position:center 62%;
+  background-size:cover; background-position:center 66%;
   background-repeat:no-repeat;
-  filter:saturate(1.06) contrast(1.05);
+  filter:saturate(1.08) contrast(1.06);
   transform:scale(1.02);
 }
 .hero-veil{
   position:absolute; inset:0; z-index:1;
   background:
-    radial-gradient(90% 55% at 50% 88%, rgba(194,65,12,.28) 0%, rgba(194,65,12,0) 62%),
-    linear-gradient(180deg, rgba(8,6,5,.92) 0%, rgba(8,6,5,.52) 26%, rgba(9,7,6,.46) 46%, rgba(10,8,6,.86) 76%, rgba(11,9,7,.98) 100%);
+    radial-gradient(86% 42% at 50% 86%, rgba(249,115,22,.22) 0%, rgba(249,115,22,0) 66%),
+    linear-gradient(180deg, rgba(7,5,4,.95) 0%, rgba(8,6,5,.60) 22%, rgba(9,7,6,.50) 44%, rgba(9,7,6,.78) 66%, rgba(10,8,6,.95) 84%, rgba(10,8,6,.99) 100%);
+}
+/* 文案区局部暗角，保证白字压在亮部也读得清 */
+.hero-scrim{
+  position:absolute; left:0; right:0; bottom:0; height:74%; z-index:1;
+  background:
+    radial-gradient(120% 78% at 0% 100%, rgba(5,4,3,.97) 0%, rgba(5,4,3,.82) 44%, rgba(5,4,3,0) 80%),
+    linear-gradient(180deg, rgba(5,4,3,0) 40%, rgba(5,4,3,.55) 72%, rgba(5,4,3,.84) 100%),
+    linear-gradient(90deg, rgba(5,4,3,.52) 0%, rgba(5,4,3,0) 66%);
+  pointer-events:none;
 }
 /* 炭火火星粒子 */
 .embers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
@@ -136,10 +145,10 @@ body{
 }
 h1{
   font-size:clamp(34px,10.2vw,46px); line-height:1.06; font-weight:900; letter-spacing:1px;
-  text-shadow:0 2px 24px rgba(0,0,0,.55), 0 0 34px rgba(249,115,22,.22);
+  text-shadow:0 2px 3px rgba(0,0,0,.45), 0 8px 34px rgba(0,0,0,.85), 0 0 70px rgba(0,0,0,.55);
 }
 .kicker{margin-top:8px;font-size:12.5px;letter-spacing:2px;color:rgba(247,241,233,.62)}
-.claim{margin-top:14px;font-size:14.5px;line-height:1.72;color:rgba(247,241,233,.8);max-width:22em}
+.claim{margin-top:14px;font-size:14.5px;line-height:1.72;color:rgba(247,241,233,.88);max-width:22em;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .claim b{color:#FFD9BE;font-weight:700}
 
 /* ================= 悬浮主卡 ================= */
@@ -223,6 +232,7 @@ footer a{color:var(--faint);text-decoration:none;border-bottom:1px dotted #D8D0C
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <div class="hero-in">
@@ -230,7 +240,7 @@ footer a{color:var(--faint);text-decoration:none;border-bottom:1px dotted #D8D0C
       <div class="status" id="status">
         <span class="dot"></span><span id="statusText">营业中</span>
       </div>
-      <div class="hours-tag">16:00 — 23:00</div>
+      <div class="hours-tag" id="hoursTag">16:00 — 23:00</div>
     </div>
 
     <div class="hero-copy">
@@ -238,25 +248,25 @@ footer a{color:var(--faint);text-decoration:none;border-bottom:1px dotted #D8D0C
       <div class="brand">
         <div class="mark">小强</div>
         <div>
-          <h1>小强烧烤</h1>
-          <div class="kicker">鹿寨店 · 炭火现烤</div>
+          <h1 data-field="brandName">小强烧烤</h1>
+          <div class="kicker" data-field="kicker">鹿寨店 · 炭火现烤</div>
         </div>
       </div>
-      <p class="claim">炭火<b>现点现烤</b>。坐下扫码点单，后厨直接出单，上菜进度、加菜、结账都在手机上完成。</p>
+      <p class="claim" data-field="claim">炭火现点现烤。坐下扫码点单，后厨直接出单，上菜进度、加菜、结账都在手机上完成。</p>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="sheet">
-    <a class="cta" href="https://z531199460-xiaoqiang-diancan.ms.show/" rel="noopener">
+    <a class="cta" id="cta" href="https://z531199460-xiaoqiang-diancan.ms.show/" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-1.5 12.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 7Z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
       开始点餐
     </a>
     <div class="hint">也可以直接扫桌上的桌码，自动进入本桌点餐</div>
 
     <div class="grid">
-      <a class="cell" href="https://uri.amap.com/search?keyword=%E5%B0%8F%E5%BC%BA%E7%83%A7%E7%83%A4&amp;city=%E9%B9%BF%E5%AF%A8&amp;callnative=1" rel="noopener">
+      <a class="cell" id="mapLink" href="https://uri.amap.com/search?keyword=%E5%B0%8F%E5%BC%BA%E7%83%A7%E7%83%A4&amp;city=%E9%B9%BF%E5%AF%A8&amp;callnative=1" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
         <span class="txt"><span class="t">导航到店</span><span class="d">高德地图</span></span>
       </a>
@@ -287,10 +297,10 @@ footer a{color:var(--faint);text-decoration:none;border-bottom:1px dotted #D8D0C
   </section>
 
   <section class="info" id="shop" aria-label="门店信息">
-    <div class="row"><span class="k">门店</span><span class="v">小强烧烤 · 鹿寨店</span></div>
-    <div class="row"><span class="k">营业时间</span><span class="v">每日 16:00 — 23:00</span></div>
-    <div class="row"><span class="k">所在区域</span><span class="v">广西 · 柳州市鹿寨县</span></div>
-    <div class="row"><span class="k">点餐方式</span><span class="v">扫桌码 / 网页下单</span></div>
+    <div class="row"><span class="k">门店</span><span class="v" data-field="shopName">小强烧烤 · 鹿寨店</span></div>
+    <div class="row"><span class="k">营业时间</span><span class="v" data-field="hoursRow">每日 16:00 — 23:00</span></div>
+    <div class="row"><span class="k">所在区域</span><span class="v" data-field="areaName">广西 · 柳州市鹿寨县</span></div>
+    <div class="row"><span class="k">点餐方式</span><span class="v" data-field="orderWay">扫桌码 / 网页下单</span></div>
   </section>
 
   <footer>
@@ -300,27 +310,59 @@ footer a{color:var(--faint);text-decoration:none;border-bottom:1px dotted #D8D0C
 
 <script>
 (function(){
-  // 以北京时间（UTC+8）判断营业状态，不受访问者时区影响
-  function bjHours(){
+  var OPEN = '16:00', CLOSE = '23:00';
+
+  function bjMinutes(){
     var d = new Date(Date.now() + 8 * 3600 * 1000);
-    return d.getUTCHours() + d.getUTCMinutes() / 60;
+    return d.getUTCHours() * 60 + d.getUTCMinutes();
   }
-  var h = bjHours();
-  var OPEN = 16, CLOSE = 23;
-  var isOpen = h >= OPEN && h < CLOSE;
-
-  var box = document.getElementById('status');
-  var txt = document.getElementById('statusText');
-  var cell = document.getElementById('cellHours');
-
-  if (isOpen) {
-    txt.textContent = '营业中 · 至 23:00';
-    cell.textContent = '现在营业中';
-  } else {
-    box.className = 'status closed';
-    txt.textContent = h < OPEN ? '未开始营业 · 16:00 开门' : '今日已打烊';
-    cell.textContent = h < OPEN ? '16:00 开门' : '已打烊 · 明日 16:00';
+  function toMin(t){
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '').trim());
+    return m ? (+m[1]) * 60 + (+m[2]) : null;
   }
+  function paintStatus(open, close){
+    var o = toMin(open), c = toMin(close);
+    if (o === null || c === null) return;
+    var now = bjMinutes(), isOpen = now >= o && now < c;
+    var box = document.getElementById('status'),
+        txt = document.getElementById('statusText'),
+        cell = document.getElementById('cellHours');
+    if (isOpen) {
+      txt.textContent = '营业中 · 至 ' + close;
+      cell.textContent = '现在营业中';
+      box.className = 'status';
+    } else {
+      box.className = 'status closed';
+      txt.textContent = now < o ? '未开始营业 · ' + open + ' 开门' : '今日已打烊';
+      cell.textContent = now < o ? open + ' 开门' : '已打烊 · 明日 ' + open;
+    }
+  }
+
+  paintStatus(OPEN, CLOSE);
+
+  // 后台配置覆盖（data.json 不存在时保持默认文案）
+  fetch('data.json?t=' + Date.now(), {cache: 'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d) return;
+      ['brandName','kicker','claim','shopName','areaName','orderWay'].forEach(function(k){
+        if (!d[k]) return;
+        document.querySelectorAll('[data-field="' + k + '"]').forEach(function(el){ el.textContent = d[k]; });
+      });
+      if (d.heroImage) document.documentElement.style.setProperty('--hero-img', 'url("' + d.heroImage + '")');
+      if (d.ctaUrl) document.getElementById('cta').href = d.ctaUrl;
+      if (d.mapKeyword) {
+        document.getElementById('mapLink').href =
+          'https://uri.amap.com/search?keyword=' + encodeURIComponent(d.mapKeyword) + '&city=%E9%B9%BF%E5%AF%A8&callnative=1';
+      }
+      if (d.open && d.close) {
+        document.getElementById('hoursTag').textContent = d.open + ' — ' + d.close;
+        var hr = document.querySelector('[data-field="hoursRow"]');
+        if (hr) hr.textContent = '每日 ' + d.open + ' — ' + d.close;
+        paintStatus(d.open, d.close);
+      }
+    })
+    .catch(function(){});
 
   // 微信内置浏览器提示
   if (/MicroMessenger/i.test(navigator.userAgent)) {
