@@ -3,70 +3,271 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>小强烧烤 · 扫码点餐</title>
-<meta name="description" content="小强烧烤，现点现烤。扫码即可点餐，桌边下单，后厨实时出单。">
+<title>小强烧烤 · 鹿寨店｜炭火现烤 · 桌边点餐</title>
+<meta name="description" content="小强烧烤（鹿寨店），炭火现烤，每日 16:00–23:00 营业。扫码点餐，桌边下单，后厨实时出单，上菜进度与结账都在手机上完成。">
+<meta name="theme-color" content="#17120E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="小强烧烤 · 鹿寨店">
+<meta property="og:description" content="炭火现烤 · 桌边下单 · 后厨实时出单｜16:00–23:00">
+<meta property="og:url" content="https://xiaoqiangshaokao.cn/">
+<meta name="format-detection" content="telephone=no">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"小强烧烤",
+  "url":"https://xiaoqiangshaokao.cn/",
+  "servesCuisine":"烧烤",
+  "priceRange":"¥¥",
+  "openingHoursSpecification":{
+    "@type":"OpeningHoursSpecification",
+    "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens":"16:00",
+    "closes":"23:00"
+  },
+  "address":{"@type":"PostalAddress","addressRegion":"广西壮族自治区","addressLocality":"柳州市鹿寨县","addressCountry":"CN"},
+  "areaServed":"鹿寨县"
+}
+</script>
 <style>
 :root{
-  --bg:#F7F4EE; --card:#FDFBF7; --text:#1F1B16; --sub:#5E554A;
-  --line:#E5DED4; --accent:#C2410C; --accent-soft:#FBEDE5;
+  --ink:#17120E; --ink-2:#241C16;
+  --ember:#C2410C; --ember-lit:#F97316;
+  --paper:#F7F4EE; --card:#FFFDF9;
+  --line:#E7E0D6; --txt:#1F1B16; --sub:#6B6158; --faint:#9A938B;
+  --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
 body{
-  min-height:100vh; background:var(--bg); color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  display:flex; align-items:center; justify-content:center; padding:24px;
-  -webkit-font-smoothing:antialiased;
+  background:var(--paper); color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+  padding-bottom:32px;
 }
-.wrap{width:100%; max-width:520px}
-.card{
-  background:var(--card); border:1px solid var(--line); border-radius:20px;
-  padding:32px 28px; text-align:left;
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 82% 8%, rgba(249,115,22,.30) 0%, rgba(194,65,12,.10) 38%, rgba(23,18,14,0) 68%),
+    linear-gradient(168deg,#1B1510 0%,#17120E 58%,#120E0B 100%);
+  color:#F6F0E8;
+  padding:34px 18px 78px;
 }
-.brand{display:flex; align-items:center; gap:12px}
+.hero::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(249,115,22,.35),transparent);
+}
+.hero-in{max-width:560px;margin:0 auto;position:relative;z-index:2}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.status{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;letter-spacing:.2px;color:#F2E6D8;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);
+  padding:6px 11px; border-radius:999px; backdrop-filter:blur(6px);
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.status.closed .dot{background:#9A938B;box-shadow:0 0 0 3px rgba(154,147,139,.16)}
+.hours-tag{font-size:12px;color:rgba(246,240,232,.52);letter-spacing:.4px}
+
+.brand{display:flex;align-items:center;gap:13px;margin-top:26px}
 .mark{
-  width:40px;height:40px;border-radius:12px;background:var(--accent);
+  width:46px;height:46px;flex:none;border-radius:14px;
+  background:linear-gradient(150deg,#E0561C,#A8360A);
   display:flex;align-items:center;justify-content:center;
-  color:#fff;font-weight:700;font-size:17px;letter-spacing:.5px;flex:none;
+  font-size:16px;font-weight:700;letter-spacing:.5px;color:#fff;
+  box-shadow:0 8px 22px -8px rgba(224,86,28,.75), inset 0 1px 0 rgba(255,255,255,.22);
 }
-h1{font-size:26px;line-height:1.25;font-weight:700;letter-spacing:.2px}
-.sub{margin-top:6px;font-size:13px;color:var(--sub)}
-.lead{margin-top:22px;font-size:15px;line-height:1.7;color:var(--sub)}
-.btn{
+h1{font-size:29px;line-height:1.18;font-weight:800;letter-spacing:.3px}
+.kicker{font-size:12.5px;color:rgba(246,240,232,.60);margin-top:5px;letter-spacing:.6px}
+
+.claim{margin-top:22px;font-size:15px;line-height:1.75;color:rgba(246,240,232,.80);max-width:34em}
+
+/* ---------- 悬浮主卡 ---------- */
+.sheet{
+  position:relative; z-index:5; margin-top:-58px;
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r); padding:22px 20px 20px;
+  box-shadow:0 18px 40px -26px rgba(40,26,14,.55), 0 1px 0 rgba(255,255,255,.7) inset;
+}
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  height:54px;border-radius:14px;
+  background:linear-gradient(178deg,#D24A0F,#B23A09);
+  color:#fff;text-decoration:none;font-size:16.5px;font-weight:700;letter-spacing:.5px;
+  box-shadow:0 14px 26px -14px rgba(194,65,12,.85), inset 0 1px 0 rgba(255,255,255,.20);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.cta:active{transform:translateY(1px);box-shadow:0 8px 16px -12px rgba(194,65,12,.9)}
+.cta svg{width:17px;height:17px}
+.hint{margin-top:11px;font-size:12.5px;color:var(--faint);text-align:center;letter-spacing:.15px}
+
+/* ---------- 快捷格 ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;
+}
+.cell{
+  display:flex;align-items:center;gap:11px;
+  padding:13px 13px;border-radius:13px;
+  background:#FBF8F2;border:1px solid var(--line);
+  text-decoration:none;color:inherit;
+  transition:background .15s ease,border-color .15s ease;
+}
+.cell:active{background:#F5F0E8;border-color:#DCD3C6}
+.cell .ic{
+  width:34px;height:34px;flex:none;border-radius:10px;
   display:flex;align-items:center;justify-content:center;
-  margin-top:24px;height:52px;border-radius:12px;
-  background:var(--accent);color:#fff;text-decoration:none;
-  font-size:16px;font-weight:600;letter-spacing:.3px;
+  background:#F3E4D8;color:#A83A0B;
 }
-.btn:active{opacity:.88}
-.tip{margin-top:14px;font-size:12.5px;line-height:1.6;color:var(--sub);text-align:center}
-.meta{
-  margin-top:24px;padding-top:20px;border-top:1px solid var(--line);
-  display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px;line-height:1.6;color:var(--sub)
+.cell .ic svg{width:17px;height:17px}
+.cell .t{font-size:14px;font-weight:600;line-height:1.25}
+.cell .d{font-size:11.5px;color:var(--faint);line-height:1.35;margin-top:1px}
+
+/* ---------- 三点优势 ---------- */
+.perks{margin-top:26px;display:grid;gap:9px}
+.perk{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:15px 16px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);
 }
-.meta b{display:block;color:var(--text);font-weight:600;margin-bottom:2px}
-footer{margin-top:18px;font-size:11.5px;color:#9A958E;text-align:center}
-@media (max-width:380px){ .card{padding:26px 20px} h1{font-size:23px} }
+.perk .no{
+  font-size:11px;font-weight:700;letter-spacing:.8px;color:#B23A09;
+  background:#F8EADF;border-radius:6px;padding:3px 7px;flex:none;margin-top:2px;
+}
+.perk b{display:block;font-size:14.5px;font-weight:700;letter-spacing:.1px}
+.perk span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:3px}
+
+/* ---------- 门店信息 ---------- */
+.info{
+  margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:6px 16px;
+}
+.row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;font-size:13.5px;border-bottom:1px solid #F0EAE1}
+.row:last-child{border-bottom:none}
+.row .k{color:var(--faint);flex:none}
+.row .v{color:var(--txt);font-weight:600;text-align:right}
+
+/* ---------- 微信提示 ---------- */
+.wx{display:none;margin:14px 0 0;padding:12px 14px;border-radius:12px;
+  background:#FFF6E5;border:1px solid #F3DDAE;font-size:12.5px;line-height:1.6;color:#7A5B18}
+.wx b{font-weight:700}
+
+footer{margin-top:26px;text-align:center;font-size:11.5px;color:var(--faint);line-height:1.9}
+footer a{color:var(--faint);text-decoration:none;border-bottom:1px dotted #D8D0C5}
+
+@media (max-width:390px){
+  h1{font-size:26px}
+  .hero{padding:30px 16px 74px}
+  .sheet{padding:19px 16px 17px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="card">
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="topline">
+      <div class="status" id="status">
+        <span class="dot"></span><span id="statusText">营业中</span>
+      </div>
+      <div class="hours-tag">16:00 — 23:00</div>
+    </div>
+
     <div class="brand">
       <div class="mark">小强</div>
       <div>
         <h1>小强烧烤</h1>
-        <div class="sub">现点现烤 · 桌边下单 · 后厨实时出单</div>
+        <div class="kicker">鹿寨店 · 炭火现烤</div>
       </div>
     </div>
-    <p class="lead">坐下先扫码，菜名价格一目了然。下单后后厨直接打单，上菜进度、加菜、结账都在手机上完成。</p>
-    <a class="btn" href="https://z531199460-xiaoqiang-diancan.ms.show/" rel="noopener">开始点餐</a>
-    <div class="tip">也可以直接扫桌上的桌码，会自动进入本桌点餐</div>
-    <div class="meta">
-      <div><b>门店</b>鹿寨店</div>
-      <div><b>营业时间</b>16:00 – 23:00</div>
+
+    <p class="claim">炭火现烤，现点现做。坐下扫码点单，后厨直接出单，上菜进度、加菜、结账都在手机上完成。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="sheet">
+    <a class="cta" href="https://z531199460-xiaoqiang-diancan.ms.show/" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-1.5 12.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 7Z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
+      开始点餐
+    </a>
+    <div class="hint">也可以直接扫桌上的桌码，自动进入本桌点餐</div>
+
+    <div class="grid">
+      <a class="cell" href="https://uri.amap.com/search?keyword=%E5%B0%8F%E5%BC%BA%E7%83%A7%E7%83%A4&amp;city=%E9%B9%BF%E5%AF%A8&amp;callnative=1" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <span><span class="t">导航到店</span><span class="d">高德地图</span></span>
+      </a>
+      <a class="cell" href="#shop">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span><span class="t">营业时间</span><span class="d" id="cellHours">营业中</span></span>
+      </a>
+    </div>
+
+    <div class="wx" id="wxTip">
+      <b>微信内可能无法直接打开点餐页。</b>请点右上角「···」→「在浏览器打开」，或直接扫桌上桌码点餐。
     </div>
   </div>
-  <footer>© 2026 小强烧烤 · xiaoqiangshaokao.cn</footer>
+
+  <section class="perks" aria-label="门店特点">
+    <div class="perk">
+      <span class="no">01</span>
+      <div><b>炭火现烤</b><span>下单才上火，不用提前烤好放着等</span></div>
+    </div>
+    <div class="perk">
+      <span class="no">02</span>
+      <div><b>桌边下单</b><span>扫码就能点，不用等人来记单</span></div>
+    </div>
+    <div class="perk">
+      <span class="no">03</span>
+      <div><b>出单看得见</b><span>点了什么、到哪一步，手机上随时看</span></div>
+    </div>
+  </section>
+
+  <section class="info" id="shop" aria-label="门店信息">
+    <div class="row"><span class="k">门店</span><span class="v">小强烧烤 · 鹿寨店</span></div>
+    <div class="row"><span class="k">营业时间</span><span class="v">每日 16:00 — 23:00</span></div>
+    <div class="row"><span class="k">所在区域</span><span class="v">广西 · 柳州市鹿寨县</span></div>
+    <div class="row"><span class="k">点餐方式</span><span class="v">扫桌码 / 网页下单</span></div>
+  </section>
+
+  <footer>
+    © 2026 小强烧烤 · <a href="https://xiaoqiangshaokao.cn/">xiaoqiangshaokao.cn</a>
+  </footer>
 </main>
+
+<script>
+(function(){
+  // 以北京时间（UTC+8）判断营业状态，不受访问者时区影响
+  function bj(){
+    var d = new Date(Date.now() + 8 * 3600 * 1000);
+    return d.getUTCHours() + d.getUTCMinutes() / 60;
+  }
+  var h = bj();
+  var OPEN = 16, CLOSE = 23;
+  var isOpen = h >= OPEN && h < CLOSE;
+
+  var box = document.getElementById('status');
+  var txt = document.getElementById('statusText');
+  var cell = document.getElementById('cellHours');
+
+  if (isOpen) {
+    txt.textContent = '营业中 · 至 23:00';
+    cell.textContent = '现在营业中';
+  } else {
+    box.className = 'status closed';
+    txt.textContent = h < OPEN ? '未开始营业 · 16:00 开门' : '今日已打烊';
+    cell.textContent = h < OPEN ? '16:00 开门' : '已打烊 · 明日 16:00';
+  }
+
+  // 微信内置浏览器提示
+  if (/MicroMessenger/i.test(navigator.userAgent)) {
+    document.getElementById('wxTip').style.display = 'block';
+  }
+})();
+</script>
 </body>
 </html>
