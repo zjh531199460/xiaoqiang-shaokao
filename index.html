@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小强烧烤 · 扫码点餐</title>
+<meta name="description" content="小强烧烤，现点现烤。扫码即可点餐，桌边下单，后厨实时出单。">
+<style>
+:root{
+  --bg:#F7F4EE; --card:#FDFBF7; --text:#1F1B16; --sub:#5E554A;
+  --line:#E5DED4; --accent:#C2410C; --accent-soft:#FBEDE5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  display:flex; align-items:center; justify-content:center; padding:24px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{width:100%; max-width:520px}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:20px;
+  padding:32px 28px; text-align:left;
+}
+.brand{display:flex; align-items:center; gap:12px}
+.mark{
+  width:40px;height:40px;border-radius:12px;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:17px;letter-spacing:.5px;flex:none;
+}
+h1{font-size:26px;line-height:1.25;font-weight:700;letter-spacing:.2px}
+.sub{margin-top:6px;font-size:13px;color:var(--sub)}
+.lead{margin-top:22px;font-size:15px;line-height:1.7;color:var(--sub)}
+.btn{
+  display:flex;align-items:center;justify-content:center;
+  margin-top:24px;height:52px;border-radius:12px;
+  background:var(--accent);color:#fff;text-decoration:none;
+  font-size:16px;font-weight:600;letter-spacing:.3px;
+}
+.btn:active{opacity:.88}
+.tip{margin-top:14px;font-size:12.5px;line-height:1.6;color:var(--sub);text-align:center}
+.meta{
+  margin-top:24px;padding-top:20px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px;line-height:1.6;color:var(--sub)
+}
+.meta b{display:block;color:var(--text);font-weight:600;margin-bottom:2px}
+footer{margin-top:18px;font-size:11.5px;color:#9A958E;text-align:center}
+@media (max-width:380px){ .card{padding:26px 20px} h1{font-size:23px} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="card">
+    <div class="brand">
+      <div class="mark">小强</div>
+      <div>
+        <h1>小强烧烤</h1>
+        <div class="sub">现点现烤 · 桌边下单 · 后厨实时出单</div>
+      </div>
+    </div>
+    <p class="lead">坐下先扫码，菜名价格一目了然。下单后后厨直接打单，上菜进度、加菜、结账都在手机上完成。</p>
+    <a class="btn" href="https://z531199460-xiaoqiang-diancan.ms.show/" rel="noopener">开始点餐</a>
+    <div class="tip">也可以直接扫桌上的桌码，会自动进入本桌点餐</div>
+    <div class="meta">
+      <div><b>门店</b>鹿寨店</div>
+      <div><b>营业时间</b>16:00 – 23:00</div>
+1177
+    </div>
+  </div>
+  <footer>© 2026 小强烧烤 · xiaoqiangshaokao.cn</footer>
+</main>
+</body>
+</html>
