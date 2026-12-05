@@ -1,32 +1,11 @@
-name: Deploy Pages
+name: pages-placeholder
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+# Pages 已改为「从分支部署（main / root）」，此工作流保留仅做手动占位，
+# 不再在 push 时自动触发，避免产生失败记录。
+on: workflow_dispatch
 
 jobs:
-  deploy:
+  noop:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - run: echo "Pages serves from main branch root; nothing to deploy here."
